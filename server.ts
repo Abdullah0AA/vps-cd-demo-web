@@ -1,11 +1,11 @@
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 
 const server = Bun.serve({
   port: 8080,
   fetch(req) {
     const url = new URL(req.url);
     if (url.pathname === "/health") {
-      return new Response(`ok ${VERSION}`, { status: 200 });
+      return new Response(`broken ${VERSION}`, { status: 500 });
     }
     return new Response(`<!doctype html><html><body><h1>demo-web ${VERSION}</h1></body></html>`, {
       status: 200,
